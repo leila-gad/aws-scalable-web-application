@@ -1,0 +1,113 @@
+# Scalable AWS Web Application
+
+## 1. Project Overview
+
+The goal of this project is to design and deploy a scalable, highly available and secure web application infrastructure on AWS using **Terraform (Infrastructure as Code)**.
+
+The architecture will be designed to handle increasing traffic, distribute requests across multiple EC2 instances, maintain database availability and protect the application.
+
+## 2. Target Architecture
+
+The infrastructure will include:
+
+- **Amazon VPC:** Isolated network for the application.
+- **Public and Private Subnets:** Network segmentation across two Availability Zones.
+- **Internet Gateway:** Internet connectivity for public resources.
+- **NAT Gateway:** Outbound internet access for private application resources.
+- **Application Load Balancer (ALB):** Distributes incoming traffic.
+- **EC2 and Auto Scaling Group:** Hosts the application and adjusts compute capacity based on demand.
+- **Amazon RDS Multi-AZ:** Managed database with high availability.
+- **Amazon CloudFront:** Content delivery and caching.
+- **AWS WAF:** Web application protection.
+- **Amazon CloudWatch:** Monitoring and alarms.
+- **AWS Systems Manager:** Secure instance management.
+- **Route 53 and ACM:** DNS management and HTTPS certificates.
+
+## 3. Network Design
+
+The project will use a custom VPC across two Availability Zones.
+
+| Component | CIDR |
+|---|---|
+| VPC | 10.0.0.0/16 |
+| Public Subnet A | 10.0.0.0/24 |
+| Public Subnet B | 10.0.1.0/24 |
+| Private App Subnet A | 10.0.10.0/24 |
+| Private App Subnet B | 10.0.11.0/24 |
+| Private DB Subnet A | 10.0.20.0/24 |
+| Private DB Subnet B | 10.0.21.0/24 |
+
+- Public subnets host internet-facing resources such as the ALB.
+- Private application subnets host EC2 instances.
+- Private database subnets host RDS resources.
+- Security Groups control communication between application components.
+
+## 4. Infrastructure as Code with Terraform
+
+Terraform will be our primary infrastructure deployment tool.
+
+We will also use:
+- **AWS CLI:** For resource inspection, operations and troubleshooting.
+- **AWS Management Console:** For visual verification and understanding AWS configurations.
+
+### Terraform Fundamentals
+
+- **Providers:** Plugins that allow Terraform to interact with cloud platforms. We will use the AWS provider.
+- **Resources:** Represent infrastructure components Terraform creates and manages, such as VPCs, subnets and EC2 instances.
+- **Variables:** Configuration values used to customize infrastructure, such as AWS Region, CIDR ranges and instance types.
+- **Modules:** Reusable groups of Terraform configuration that organize infrastructure into components.
+- **Outputs:** Expose useful information such as VPC IDs and ALB DNS names.
+- **State:** Tracks the infrastructure managed by Terraform.
+
+### Root Module and Child Modules
+
+The root module coordinates the entire project, while child modules manage individual infrastructure components.
+
+Proposed modules:
+- Networking
+- Security
+- Compute
+- Load Balancer
+- Database
+- Monitoring
+
+Each module can contain its own `main.tf`, `variables.tf` and `outputs.tf`.
+
+## 5. Project Structure
+
+aws-scalable-web-application/
+│
+├── diagrams/
+│
+├── terraform/
+│   ├── providers.tf
+│   ├── versions.tf
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── terraform.tfvars
+│   ├── outputs.tf
+│   │
+│   └── modules/
+│       ├── networking/
+│       ├── security/
+│       ├── compute/
+│       ├── load_balancer/
+│       ├── database/
+│       └── monitoring/
+│
+├── README.md
+└── .gitignore
+
+
+## 6. Learning and Implementation Approach
+
+The project will be developed progressively:
+
+1. Terraform fundamentals: providers, variables, data types, locals and outputs.
+2. Networking: VPC, subnets, gateways, route tables and Security Groups.
+3. Security and IAM.
+4. Compute: EC2, Launch Templates and Auto Scaling.
+5. Load Balancing: ALB, listeners and target groups.
+6. Database: RDS and Multi-AZ.
+7. Additional services: CloudFront, WAF, Route 53 and CloudWatch.
+8. Production practices: Remote state, security, CI/CD and GitHub Actions.
